@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Harshada ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#160c32,#42164d,#8b2767);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.2); }
+}
+
+h1 {
+  font-size: clamp(35px,8vw,58px);
+  margin: 20px 0;
+  background: linear-gradient(90deg,#ffb6d9,#fff,#ff76bd);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 28px;
+  margin: 15px 5px;
+  background: #ff62ad;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #ff62ad66;
+}
+
+section {
+  padding: 65px 18px;
+}
+
+h2 {
+  font-size: 30px;
+  color: #ffb6d9;
+  margin-bottom: 25px;
+}
+
+.message {
+  max-width: 650px;
+  margin: auto;
+  padding: 28px;
+  background: #ffffff17;
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 15px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid #ffb6d9;
+  background: #ffffff20;
+  transition: .3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.04);
+}
+
+footer {
+  padding: 30px;
+  color: #ffc6e3;
+}
+
+.sparkle {
+  position: fixed;
+  top: -20px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <div class="heart">🎂</div>
+  <h1>Happy Birthday Harshada!</h1>
+  <p>
+    Today is your special day! ❤️
+    May your life always be filled with happiness,
+    love, smiles and beautiful memories.
+  </p>
+
+  <button onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">
+    Open Your Surprise 🎁
+  </button>
+
+  <button onclick="toggleMusic()" id="musicBtn">
+    🎵 Play Music
+  </button>
+</div>
+
+<section id="surprise">
+  <h2>A Special Message 💌</h2>
+  <div class="message">
+    Dear Harshada ❤️<br><br>
+    Wishing you a very Happy Birthday!
+    May every dream of yours come true.
+    Keep smiling, keep shining and always
+    stay happy.<br><br>
+    You deserve all the happiness in the world.
+    Have an amazing birthday! 🎀<br><br>
+    With lots of best wishes ❤️
+  </div>
+</section>
+
+<section>
+  <h2>Beautiful Memories 📸</h2>
+  <div class="gallery">
+    <img src="photo1.jpg" alt="Memory 1">
+    <img src="photo2.jpg" alt="Memory 2">
+    <img src="photo3.jpg" alt="Memory 3">
+    <img src="photo4.jpg" alt="Memory 4">
+    <img src="photo5.jpg" alt="Memory 5">
+  </div>
+</section>
+
+<section>
+  <h2>Make a Wish! ✨</h2>
+  <div class="message">
+    Close your eyes, make a wish
+    and let the magic begin! 🌸<br><br>
+    Happy Birthday Once Again! 🎂❤️
+  </div>
+</section>
+
+<footer>
+  Made with ❤️ Just for Harshada
+</footer>
+
+<audio id="birthdayMusic" loop>
+  <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("birthdayMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicBtn.innerText = "⏸ Pause Music";
+    }).catch(() => {
+      musicBtn.innerText = "🎵 Tap to Play Music";
+    });
+  } else {
+    music.pause();
+    musicBtn.innerText = "🎵 Play Music";
+  }
+}
+
+const emojis = ["✨","💖","🌸","⭐","💕"];
+
+for (let i = 0; i < 22; i++) {
+  const item = document.createElement("div");
+  item.className = "sparkle";
+  item.innerText = emojis[i % emojis.length];
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.animationDuration = (5 + Math.random() * 7) + "s";
+  item.style.animationDelay = Math.random() * 8 + "s";
+  item.style.fontSize = (12 + Math.random() * 15) + "px";
+  document.body.appendChild(item);
+}
+</script>
+
+</body>
+</html>
